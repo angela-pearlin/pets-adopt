@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard – PetPal Adoption System</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/svg+xml" href="images/logo.svg">
+</head>
+<body>
+  <div id="admin-page-marker" style="display:none;"></div>
+
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="container navbar-container">
+      <a href="index.html" class="brand">
+        <img src="images/logo.svg" alt="PetPal Logo" class="brand-icon">
+        <div class="brand-text">Pet<span>Pal</span> <span style="font-size: 0.75rem; background: var(--primary-light); color: var(--primary); padding: 0.2rem 0.5rem; border-radius: 6px; margin-left: 0.3rem;">ADMIN</span></div>
+      </a>
+
+      <button class="mobile-toggle" aria-label="Toggle navigation">☰</button>
+
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="find.html" class="nav-link">Find Pets</a></li>
+          <li><a href="adoption.html" class="nav-link">Apply to Adopt</a></li>
+          <li><a href="admin.html" class="nav-link active">Admin Dashboard</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="container">
+
+      <!-- 1. Admin Login Gate (Visible if not authenticated) -->
+      <section id="admin-login-section" style="max-width: 440px; margin: 3rem auto;">
+        <div class="card" style="padding: 2.5rem; text-align: center;">
+          <div style="font-size: 3rem; margin-bottom: 1rem;">🔐</div>
+          <h2 style="font-size: 1.6rem; font-weight: 800; margin-bottom: 0.5rem;">Administrator Access</h2>
+          <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 2rem;">
+            Please enter your administrator credentials to access adoption applications and pet management.
+          </p>
+
+          <form id="admin-login-form" style="text-align: left;">
+            <div class="form-group" style="margin-bottom: 1.25rem;">
+              <label for="admin-username" class="form-label">Username</label>
+              <input type="text" id="admin-username" class="form-control" value="admin" placeholder="admin" required>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 1.5rem;">
+              <label for="admin-password" class="form-label">Password</label>
+              <input type="password" id="admin-password" class="form-control" value="admin123" placeholder="••••••••" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%; height: 44px;">
+              Login to Dashboard
+            </button>
+
+            <div style="margin-top: 1.25rem; text-align: center; font-size: 0.82rem; color: var(--text-muted);">
+              Demo Credentials: <code>admin</code> / <code>admin123</code>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- 2. Admin Dashboard (Visible after login) -->
+      <section id="admin-dashboard-section" style="display: none;">
+        
+        <!-- Header -->
+        <div class="admin-header">
+          <div>
+            <span class="section-tag">🛡️ Shelter Administration</span>
+            <h1 style="font-size: 2rem; font-weight: 800;">Adoption Management Hub</h1>
+          </div>
+          <div style="display: flex; gap: 0.75rem; align-items: center;">
+            <button class="btn btn-primary" onclick="document.getElementById('add-pet-modal').classList.add('open')">
+              + Add New Pet Listing
+            </button>
+            <button id="admin-logout-btn" class="btn btn-secondary">
+              Logout ⎋
+            </button>
+          </div>
+        </div>
+
+        <!-- Stats Overview Cards -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-card-icon" style="background: #eef2ff; color: #4f46e5;">🐾</div>
+            <div class="stat-card-info">
+              <h4 id="admin-stat-total-pets">0</h4>
+              <p>Total Pets</p>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-card-icon" style="background: #d1fae5; color: #059669;">✨</div>
+            <div class="stat-card-info">
+              <h4 id="admin-stat-available-pets">0</h4>
+              <p>Available for Adoption</p>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-card-icon" style="background: #ede9fe; color: #7c3aed;">🏡</div>
+            <div class="stat-card-info">
+              <h4 id="admin-stat-adopted-pets">0</h4>
+              <p>Adopted to Homes</p>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-card-icon" style="background: #fef3c7; color: #d97706;">⏳</div>
+            <div class="stat-card-info">
+              <h4 id="admin-stat-pending-apps">0</h4>
+              <p>Pending Applications</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tabs Navigation -->
+        <div class="tabs-nav">
+          <button class="tab-btn active" data-tab="tab-applications">
+            <span>📋 Adoption Applications</span>
+            <span class="tab-count" id="tab-count-apps">0</span>
+          </button>
+          <button class="tab-btn" data-tab="tab-pets">
+            <span>🐶 Pet Listings Management</span>
+            <span class="tab-count" id="tab-count-pets">0</span>
+          </button>
+        </div>
+
+        <!-- TAB 1: ADOPTION APPLICATIONS -->
+        <div id="tab-applications" class="tab-content">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.5rem;">
+            <h3 style="font-size: 1.2rem; font-weight: 700;">Incoming Applications</h3>
+            <div style="display: flex; align-items: center; gap: 0.5rem;">
+              <label for="admin-app-filter" style="font-size: 0.88rem; font-weight: 600; color: var(--text-muted);">Status Filter:</label>
+              <select id="admin-app-filter" class="form-control" style="width: auto; padding: 0.4rem 0.8rem; font-size: 0.88rem;">
+                <option value="All">All Statuses</option>
+                <option value="Pending" selected>Pending Review</option>
+                <option value="Approved">Approved</option>
+                <option value="Rejected">Rejected</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>App ID</th>
+                  <th>Applicant</th>
+                  <th>Pet Requested</th>
+                  <th>Submitted</th>
+                  <th>Status</th>
+                  <th>Details</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="applications-table-body">
+                <!-- Dynamically loaded via script.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB 2: PET LISTINGS MANAGEMENT -->
+        <div id="tab-pets" class="tab-content" style="display: none;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.5rem;">
+            <h3 style="font-size: 1.2rem; font-weight: 700;">All Pet Listings</h3>
+            <button class="btn btn-primary btn-sm" onclick="document.getElementById('add-pet-modal').classList.add('open')">
+              + Add Pet
+            </button>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Photo</th>
+                  <th>Pet Name & Breed</th>
+                  <th>Age</th>
+                  <th>Location</th>
+                  <th>Status</th>
+                  <th>Update Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="pets-table-body">
+                <!-- Dynamically loaded via script.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </section>
+
+    </div>
+  </main>
+
+  <!-- MODAL: APPLICATION REVIEW DETAILS -->
+  <div id="review-app-modal" class="modal-overlay">
+    <div class="modal-box" style="max-width: 650px;">
+      <div class="modal-header">
+        <h3 class="modal-title">Review Adoption Application</h3>
+        <button class="modal-close" onclick="document.getElementById('review-app-modal').classList.remove('open')">&times;</button>
+      </div>
+      <div class="modal-body" id="review-modal-body">
+        <!-- Rendered dynamically by script.js -->
+      </div>
+      <div class="modal-footer" id="review-modal-footer">
+        <!-- Rendered dynamically by script.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD NEW PET -->
+  <div id="add-pet-modal" class="modal-overlay">
+    <div class="modal-box" style="max-width: 650px;">
+      <div class="modal-header">
+        <h3 class="modal-title">Add New Pet Listing</h3>
+        <button class="modal-close" onclick="document.getElementById('add-pet-modal').classList.remove('open')">&times;</button>
+      </div>
+      <form id="add-pet-form">
+        <div class="modal-body">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="new-pet-name" class="form-label">Pet Name <span style="color:var(--danger)">*</span></label>
+              <input type="text" id="new-pet-name" class="form-control" placeholder="e.g. Simba" required>
+            </div>
+            <div class="form-group">
+              <label for="new-pet-type" class="form-label">Pet Type <span style="color:var(--danger)">*</span></label>
+              <select id="new-pet-type" class="form-control" required>
+                <option value="Dog">Dog</option>
+                <option value="Cat">Cat</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="new-pet-breed" class="form-label">Breed <span style="color:var(--danger)">*</span></label>
+              <input type="text" id="new-pet-breed" class="form-control" placeholder="e.g. Golden Retriever / Indie Mix" required>
+            </div>
+            <div class="form-group">
+              <label for="new-pet-age" class="form-label">Age <span style="color:var(--danger)">*</span></label>
+              <input type="text" id="new-pet-age" class="form-control" placeholder="e.g. 2 Years / 6 Months" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="new-pet-gender" class="form-label">Gender</label>
+              <select id="new-pet-gender" class="form-control">
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="new-pet-size" class="form-label">Size</label>
+              <select id="new-pet-size" class="form-control">
+                <option value="Small">Small</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="Large">Large</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="new-pet-location" class="form-label">Location / City</label>
+              <input type="text" id="new-pet-location" class="form-control" placeholder="e.g. Madurai" value="Madurai">
+            </div>
+            <div class="form-group">
+              <label for="new-pet-vaccinated" class="form-label">Vaccinated</label>
+              <select id="new-pet-vaccinated" class="form-control">
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+                <option value="Partially">Partially</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="new-pet-neutered" class="form-label">Neutered / Spayed</label>
+              <select id="new-pet-neutered" class="form-control">
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="new-pet-image" class="form-label">Image Path / URL</label>
+              <input type="text" id="new-pet-image" class="form-control" placeholder="images/pets/default.svg" value="images/pets/default.svg">
+            </div>
+          </div>
+
+          <div class="form-row-full">
+            <label for="new-pet-personality" class="form-label">Personality Traits (Comma separated)</label>
+            <input type="text" id="new-pet-personality" class="form-control" placeholder="Friendly, Playful, House trained, Gentle">
+          </div>
+
+          <div class="form-row-full">
+            <label for="new-pet-description" class="form-label">Pet Description & Story</label>
+            <textarea id="new-pet-description" class="form-control" rows="3" placeholder="Describe the pet's temperament, rescue story, and ideal home..."></textarea>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="document.getElementById('add-pet-modal').classList.remove('open')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Pet Listing</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top: none; padding-top: 0;">
+        <div>© 2026 PetPal Adoption Management System – Administrator Control Center</div>
+        <div>Protected Session Management</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

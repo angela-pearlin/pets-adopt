@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pet Details – PetPal Adoption System</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/svg+xml" href="images/logo.svg">
+</head>
+<body>
+  <div id="pet-page-marker" style="display:none;"></div>
+
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="container navbar-container">
+      <a href="index.html" class="brand">
+        <img src="images/logo.svg" alt="PetPal Logo" class="brand-icon">
+        <div class="brand-text">Pet<span>Pal</span></div>
+      </a>
+
+      <button class="mobile-toggle" aria-label="Toggle navigation">☰</button>
+
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="find.html" class="nav-link active">Find Pets</a></li>
+          <li><a href="adoption.html" class="nav-link">Apply to Adopt</a></li>
+          <li><a href="admin.html" class="nav-link nav-cta">Admin Portal 🔐</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="container">
+      
+      <!-- Dynamic Pet Details Layout Container -->
+      <div id="pet-details-container">
+        <div class="empty-state">
+          <span class="spinner"></span>
+          <p style="margin-top: 1rem; color: var(--text-muted);">Loading pet details...</p>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>
+            <img src="images/logo.svg" alt="Logo" style="width: 28px; height: 28px;">
+            PetPal Adoption
+          </h3>
+          <p>Every pet deserves a safe home, loving care, and a warm family.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="find.html">Find Pets</a></li>
+            <li><a href="adoption.html">Apply for Adoption</a></li>
+            <li><a href="admin.html">Admin Dashboard</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Adoption Steps</h4>
+          <ul class="footer-links">
+            <li><a href="find.html">1. Select Pet</a></li>
+            <li><a href="adoption.html">2. Fill Online Form</a></li>
+            <li><a href="admin.html">3. Admin Review</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Need Assistance?</h4>
+          <p style="font-size: 0.9rem; margin-bottom: 0.5rem;">📞 Helpline: +91 98765 43210</p>
+          <p style="font-size: 0.9rem; margin-bottom: 0.5rem;">✉️ support@petpal.org</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>© 2026 PetPal Adoption Management System. All rights reserved.</div>
+        <div>Built for quick and responsible adoptions</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

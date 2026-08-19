@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PetPal – Pet Adoption Management System</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/svg+xml" href="images/logo.svg">
+</head>
+<body>
+  <div id="home-page-marker" style="display:none;"></div>
+
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="container navbar-container">
+      <a href="index.html" class="brand">
+        <img src="images/logo.svg" alt="PetPal Logo" class="brand-icon">
+        <div class="brand-text">Pet<span>Pal</span></div>
+      </a>
+
+      <button class="mobile-toggle" aria-label="Toggle navigation">☰</button>
+
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link active">Home</a></li>
+          <li><a href="find.html" class="nav-link">Find Pets</a></li>
+          <li><a href="adoption.html" class="nav-link">Apply to Adopt</a></li>
+          <li><a href="admin.html" class="nav-link nav-cta">Admin Portal 🔐</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="container">
+      
+      <!-- Hero Section -->
+      <section class="hero">
+        <div class="hero-grid">
+          <div class="hero-content">
+            <span class="section-tag">🐾 Welcome to PetPal</span>
+            <h1>Find Your New Best Friend & <span>Give Them a Loving Home</span></h1>
+            <p class="hero-subtitle">
+              PetPal connects compassionate adopters with rescued and sheltered animals. Browse available dogs, cats, and pets, and submit your adoption request in just a few clicks.
+            </p>
+            <div class="hero-actions">
+              <a href="find.html" class="btn btn-primary btn-lg">Browse Available Pets 🐶</a>
+              <a href="adoption.html" class="btn btn-secondary btn-lg">Adoption Form 📋</a>
+            </div>
+            <div class="hero-stats">
+              <div class="stat-item">
+                <h3 id="stat-available">--</h3>
+                <p>Available Pets</p>
+              </div>
+              <div class="stat-item">
+                <h3 id="stat-adopted">--</h3>
+                <p>Pets Adopted</p>
+              </div>
+              <div class="stat-item">
+                <h3 id="stat-total">--</h3>
+                <p>Total Rescued</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-image-wrap">
+            <div class="hero-image-card">
+              <img src="images/pets/bruno.svg" alt="Featured Pet Bruno" style="border-radius: 12px; max-height: 280px; width: 100%; object-fit: cover;">
+              <div style="margin-top: 0.75rem; display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                  <strong style="font-size: 1.1rem;">Bruno</strong>
+                  <div style="font-size: 0.85rem; color: var(--text-muted);">Golden Retriever • 2 Years</div>
+                </div>
+                <span class="badge badge-available">Available</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Why Adopt From PetPal Section -->
+      <section class="section">
+        <div class="section-header">
+          <span class="section-tag">✨ Why PetPal</span>
+          <h2 class="section-title">A Seamless, Caring Adoption Journey</h2>
+          <p class="section-desc">We replace paper forms and slow approvals with a transparent, digital adoption platform.</p>
+        </div>
+
+        <div class="grid-4">
+          <div class="feature-card">
+            <div class="feature-icon">🩺</div>
+            <h3 class="feature-title">Vet Checked</h3>
+            <p class="feature-desc">All pets receive complete health checkups, up-to-date vaccinations, and deworming.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">⚡</div>
+            <h3 class="feature-title">Online Application</h3>
+            <p class="feature-desc">Easily submit your application online without paperwork and track its progress.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">🛡️</div>
+            <h3 class="feature-title">Verified Shelters</h3>
+            <p class="feature-desc">Carefully vetted listings ensuring transparent information and safe adoptions.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">❤️</div>
+            <h3 class="feature-title">Lifelong Support</h3>
+            <p class="feature-desc">Guidance on nutrition, training, and veterinary care for your newly adopted companion.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured Pets Section -->
+      <section class="section">
+        <div class="section-header">
+          <span class="section-tag">🐶 Meet Our Pets</span>
+          <h2 class="section-title">Featured Companions Ready for Adoption</h2>
+          <p class="section-desc">These adorable fur babies are currently looking for warm, permanent homes.</p>
+        </div>
+
+        <div id="featured-pets-grid" class="grid-3">
+          <!-- Populated dynamically via script.js -->
+          <div style="grid-column: 1 / -1; text-align: center; padding: 2rem;">
+            <span class="spinner"></span>
+            <p style="margin-top: 0.5rem; color: var(--text-muted);">Loading pets...</p>
+          </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 2.5rem;">
+          <a href="find.html" class="btn btn-secondary btn-lg">View All Available Pets →</a>
+        </div>
+      </section>
+
+      <!-- How It Works Section -->
+      <section class="section" style="background: var(--bg-surface); padding: 3.5rem 2rem; border-radius: var(--radius-lg); border: 1px solid var(--border);">
+        <div class="section-header">
+          <span class="section-tag">📌 Simple 4-Step Process</span>
+          <h2 class="section-title">How Pet Adoption Works</h2>
+          <p class="section-desc">Our streamlined 4-step process ensures pets match with the right loving families.</p>
+        </div>
+
+        <div class="grid-4">
+          <div class="step-card">
+            <div class="step-number">1</div>
+            <div style="font-size: 2rem; margin-bottom: 0.75rem;">🔍</div>
+            <h4 style="font-weight: 700; margin-bottom: 0.5rem;">Find a Pet</h4>
+            <p style="font-size: 0.88rem; color: var(--text-muted);">Browse our catalog by type, breed, location, and personality.</p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-number">2</div>
+            <div style="font-size: 2rem; margin-bottom: 0.75rem;">📝</div>
+            <h4 style="font-weight: 700; margin-bottom: 0.5rem;">Submit Form</h4>
+            <p style="font-size: 0.88rem; color: var(--text-muted);">Complete the digital adoption application with your details.</p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-number">3</div>
+            <div style="font-size: 2rem; margin-bottom: 0.75rem;">📋</div>
+            <h4 style="font-weight: 700; margin-bottom: 0.5rem;">Admin Review</h4>
+            <p style="font-size: 0.88rem; color: var(--text-muted);">Administrators review your application to ensure a great fit.</p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-number">4</div>
+            <div style="font-size: 2rem; margin-bottom: 0.75rem;">🏡</div>
+            <h4 style="font-weight: 700; margin-bottom: 0.5rem;">Welcome Home</h4>
+            <p style="font-size: 0.88rem; color: var(--text-muted);">Once approved, complete the handover and bring your new pet home!</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>
+            <img src="images/logo.svg" alt="Logo" style="width: 28px; height: 28px;">
+            PetPal Adoption
+          </h3>
+          <p>
+            PetPal is a web-based pet adoption management system designed to make pet adoption transparent, organized, and accessible to everyone.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="find.html">Find Pets</a></li>
+            <li><a href="adoption.html">Apply for Adoption</a></li>
+            <li><a href="admin.html">Admin Dashboard</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Pet Types</h4>
+          <ul class="footer-links">
+            <li><a href="find.html?type=Dog">Dogs & Puppies</a></li>
+            <li><a href="find.html?type=Cat">Cats & Kittens</a></li>
+            <li><a href="find.html">All Available Pets</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact & Hours</h4>
+          <p style="font-size: 0.9rem; margin-bottom: 0.5rem;">📍 Madurai & Chennai Adoption Centers</p>
+          <p style="font-size: 0.9rem; margin-bottom: 0.5rem;">📞 Helpline: +91 98765 43210</p>
+          <p style="font-size: 0.9rem; margin-bottom: 0.5rem;">✉️ support@petpal-adopt.org</p>
+          <p style="font-size: 0.85rem; color: #64748b;">Mon - Sat: 9:00 AM - 6:00 PM</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>© 2026 PetPal Adoption Management System. All rights reserved.</div>
+        <div>Built with Node.js, Express & Vanilla JavaScript</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

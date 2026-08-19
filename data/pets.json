@@ -1,0 +1,170 @@
+[
+  {
+    "id": 1,
+    "name": "Bruno",
+    "type": "Dog",
+    "breed": "Golden Retriever",
+    "age": "2 Years",
+    "gender": "Male",
+    "size": "Large",
+    "location": "Madurai",
+    "vaccinated": "Yes",
+    "neutered": "Yes",
+    "description": "Bruno is an energetic, gentle Golden Retriever who loves fetching tennis balls, swimming, and cuddling on cozy evenings. He is very friendly with kids and other pets.",
+    "personality": [
+      "Friendly",
+      "Playful",
+      "Gentle",
+      "Trained"
+    ],
+    "image": "images/pets/bruno.svg",
+    "status": "Available"
+  },
+  {
+    "id": 2,
+    "name": "Luna",
+    "type": "Cat",
+    "breed": "Siamese",
+    "age": "1 Year",
+    "gender": "Female",
+    "size": "Small",
+    "location": "Chennai",
+    "vaccinated": "Yes",
+    "neutered": "Yes",
+    "description": "Luna is a sweet Siamese cat with mesmerizing blue eyes. She enjoys calm environments, gentle head scratches, and perching beside sunny windows.",
+    "personality": [
+      "Affectionate",
+      "Quiet",
+      "Curious",
+      "Loves cuddles"
+    ],
+    "image": "images/pets/luna.svg",
+    "status": "Available"
+  },
+  {
+    "id": 3,
+    "name": "Bella",
+    "type": "Dog",
+    "breed": "Labrador",
+    "age": "3 Years",
+    "gender": "Female",
+    "size": "Medium",
+    "location": "Coimbatore",
+    "vaccinated": "Yes",
+    "neutered": "Yes",
+    "description": "Bella is an intelligent, loyal Labrador with a golden heart. She is house-trained, great on a leash, and gets along wonderfully with families.",
+    "personality": [
+      "Loyal",
+      "Calm",
+      "Great with kids",
+      "Smart"
+    ],
+    "image": "images/pets/bella.svg",
+    "status": "Available"
+  },
+  {
+    "id": 4,
+    "name": "Max",
+    "type": "Dog",
+    "breed": "German Shepherd",
+    "age": "2.5 Years",
+    "gender": "Male",
+    "size": "Large",
+    "location": "Bangalore",
+    "vaccinated": "Yes",
+    "neutered": "Yes",
+    "description": "Max is an alert and obedient German Shepherd who loves outdoor adventures and agility training. He makes a protective, loyal best friend.",
+    "personality": [
+      "Protective",
+      "Active",
+      "Obedient",
+      "Brave"
+    ],
+    "image": "images/pets/max.svg",
+    "status": "Available"
+  },
+  {
+    "id": 5,
+    "name": "Charlie",
+    "type": "Cat",
+    "breed": "Persian",
+    "age": "1.5 Years",
+    "gender": "Male",
+    "size": "Small",
+    "location": "Madurai",
+    "vaccinated": "Yes",
+    "neutered": "Yes",
+    "description": "Charlie is a fluffy Persian prince who enjoys lounging on cushions, being groomed, and playing with feather wands.",
+    "personality": [
+      "Chilled",
+      "Gentle",
+      "Fluffy",
+      "Indoor"
+    ],
+    "image": "images/pets/charlie.svg",
+    "status": "Available"
+  },
+  {
+    "id": 6,
+    "name": "Daisy",
+    "type": "Dog",
+    "breed": "Beagle",
+    "age": "1 Year",
+    "gender": "Female",
+    "size": "Small",
+    "location": "Trichy",
+    "vaccinated": "Yes",
+    "neutered": "Yes",
+    "description": "Daisy is an adorable Beagle with curious floppy ears and an unmatched sense of smell. She is lively, joyful, and loves food treats.",
+    "personality": [
+      "Curious",
+      "Loving",
+      "Cheerful",
+      "Foodie"
+    ],
+    "image": "images/pets/daisy.svg",
+    "status": "Available"
+  },
+  {
+    "id": 7,
+    "name": "Rocky",
+    "type": "Dog",
+    "breed": "Indie Mix",
+    "age": "4 Years",
+    "gender": "Male",
+    "size": "Medium",
+    "location": "Salem",
+    "vaccinated": "Yes",
+    "neutered": "Yes",
+    "description": "Rocky is a resilient, healthy Indie dog rescued from the street. He is extremely loving, very low-maintenance, and fiercely loyal to his humans.",
+    "personality": [
+      "Resilient",
+      "Low Maintenance",
+      "Loving",
+      "Hardy"
+    ],
+    "image": "images/pets/rocky.svg",
+    "status": "Available"
+  },
+  {
+    "id": 8,
+    "name": "Milo",
+    "type": "Cat",
+    "breed": "British Shorthair",
+    "age": "2 Years",
+    "gender": "Male",
+    "size": "Medium",
+    "location": "Chennai",
+    "vaccinated": "Yes",
+    "neutered": "Yes",
+    "description": "Milo is a chubby-cheeked British Shorthair with a plush grey coat. He is very easygoing, loves naps, and purrs like a gentle motor.",
+    "personality": [
+      "Easygoing",
+      "Independent",
+      "Affectionate",
+      "Calm"
+    ],
+    "image": "images/pets/milo.svg",
+    "status": "Available"
+  }
+]

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg-rocky" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#CCFBF1"/>
+      <stop offset="100%" stop-color="#99F6E4"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" rx="16" fill="url(#bg-rocky)"/>
+  <!-- Indie Dog -->
+  <!-- Erect semi-floppy Ears -->
+  <polygon points="135,130 110,65 160,95" fill="#D97706"/>
+  <polygon points="140,120 120,75 155,98" fill="#FDE68A"/>
+  <polygon points="265,130 290,65 240,95" fill="#D97706"/>
+  <polygon points="260,120 280,75 245,98" fill="#FDE68A"/>
+  <!-- Head -->
+  <circle cx="200" cy="155" r="82" fill="#F59E0B"/>
+  <ellipse cx="200" cy="175" rx="36" ry="28" fill="#FEF3C7"/>
+  <ellipse cx="200" cy="162" rx="13" ry="9" fill="#18181B"/>
+  <!-- Intelligent eyes -->
+  <circle cx="165" cy="135" r="8.5" fill="#18181B"/>
+  <circle cx="167" cy="133" r="3" fill="#FFFFFF"/>
+  <circle cx="235" cy="135" r="8.5" fill="#18181B"/>
+  <circle cx="237" cy="133" r="3" fill="#FFFFFF"/>
+  <!-- Smile & cute patch -->
+  <path d="M 190 180 Q 200 188 210 180" stroke="#18181B" stroke-width="2.5" fill="none"/>
+  <!-- Green Collar -->
+  <rect x="155" y="235" width="90" height="12" rx="6" fill="#059669"/>
+  <circle cx="200" cy="245" r="6" fill="#FDE047"/>
+</svg>

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adoption Application – PetPal Adoption System</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/svg+xml" href="images/logo.svg">
+</head>
+<body>
+  <div id="adoption-page-marker" style="display:none;"></div>
+
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="container navbar-container">
+      <a href="index.html" class="brand">
+        <img src="images/logo.svg" alt="PetPal Logo" class="brand-icon">
+        <div class="brand-text">Pet<span>Pal</span></div>
+      </a>
+
+      <button class="mobile-toggle" aria-label="Toggle navigation">☰</button>
+
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="find.html" class="nav-link">Find Pets</a></li>
+          <li><a href="adoption.html" class="nav-link active">Apply to Adopt</a></li>
+          <li><a href="admin.html" class="nav-link nav-cta">Admin Portal 🔐</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="container">
+
+      <!-- Header -->
+      <div style="margin-bottom: 2.5rem; text-align: center; max-width: 650px; margin-left: auto; margin-right: auto;">
+        <span class="section-tag">📋 Step 2 of 4</span>
+        <h1 style="font-size: 2.2rem; font-weight: 800; margin-bottom: 0.5rem;">Adoption Application Form</h1>
+        <p style="color: var(--text-muted);">
+          Please fill out the application below. Our shelter team will review your details to ensure the pet and family are the perfect match.
+        </p>
+      </div>
+
+      <!-- Application Layout -->
+      <div class="adoption-layout">
+        
+        <!-- Left: Selected Pet Summary -->
+        <aside class="selected-pet-summary" id="selected-pet-summary">
+          <div style="text-align: center; color: var(--text-muted); padding: 2rem 1rem;">
+            <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">🐾</div>
+            <p>Select a pet to view their profile summary here.</p>
+          </div>
+        </aside>
+
+        <!-- Right: Form -->
+        <section class="form-card">
+          <form id="adoption-form">
+
+            <!-- 1. Pet Selection -->
+            <div class="form-section-title">
+              <span>🐶</span> Choose Your Companion
+            </div>
+            
+            <div class="form-row-full">
+              <label for="pet-select" class="form-label">Select Pet to Adopt <span style="color:var(--danger)">*</span></label>
+              <select id="pet-select" class="form-control" required>
+                <option value="">-- Loading available pets... --</option>
+              </select>
+            </div>
+
+            <!-- 2. Personal Information -->
+            <div class="form-section-title">
+              <span>👤</span> Applicant Information
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name" class="form-label">Full Name <span style="color:var(--danger)">*</span></label>
+                <input type="text" id="name" class="form-control" placeholder="e.g. Ramesh Kumar" required>
+              </div>
+              <div class="form-group">
+                <label for="age" class="form-label">Applicant Age <span style="color:var(--danger)">*</span></label>
+                <input type="number" id="age" class="form-control" min="18" max="100" placeholder="e.g. 26" required>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="email" class="form-label">Email Address <span style="color:var(--danger)">*</span></label>
+                <input type="email" id="email" class="form-control" placeholder="name@example.com" required>
+              </div>
+              <div class="form-group">
+                <label for="phone" class="form-label">Phone Number <span style="color:var(--danger)">*</span></label>
+                <input type="tel" id="phone" class="form-control" placeholder="+91 98765 43210" required>
+              </div>
+            </div>
+
+            <!-- 3. Living Environment -->
+            <div class="form-section-title">
+              <span>🏡</span> Living Environment & Housing
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="home" class="form-label">Home Type <span style="color:var(--danger)">*</span></label>
+                <input type="text" id="home" class="form-control" placeholder="e.g. Independent House with fenced yard, Apartment, etc." required>
+              </div>
+              <div class="form-group">
+                <label for="homeOwnership" class="form-label">Housing Ownership <span style="color:var(--danger)">*</span></label>
+                <select id="homeOwnership" class="form-control" required>
+                  <option value="Owned">Own House / Property</option>
+                  <option value="Rented (Pets Allowed)">Rented (Landlord allows pets)</option>
+                  <option value="Family Owned">Family Owned</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- 4. Experience & Reasons -->
+            <div class="form-section-title">
+              <span>🐾</span> Pet Experience & Adoption Intent
+            </div>
+
+            <div class="form-row-full">
+              <label for="experience" class="form-label">Prior Pet Experience</label>
+              <textarea id="experience" class="form-control" rows="2" placeholder="Tell us if you have raised dogs, cats, or other animals before..."></textarea>
+            </div>
+
+            <div class="form-row-full">
+              <label for="reason" class="form-label">Why do you want to adopt this pet? <span style="color:var(--danger)">*</span></label>
+              <textarea id="reason" class="form-control" rows="2" placeholder="e.g. Looking for an energetic companion for our family..." required></textarea>
+            </div>
+
+            <div class="form-row-full">
+              <label for="message" class="form-label">Additional Message / Special Requests</label>
+              <textarea id="message" class="form-control" rows="2" placeholder="Any questions or special arrangements..."></textarea>
+            </div>
+
+            <div style="margin-top: 2rem;">
+              <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">
+                Submit Adoption Application 🐾
+              </button>
+            </div>
+
+          </form>
+        </section>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Success Confirmation Modal -->
+  <div id="success-modal" class="modal-overlay">
+    <div class="modal-box" style="max-width: 500px; text-align: center;">
+      <div class="modal-body" style="padding: 2.5rem 2rem;">
+        <div style="font-size: 3.5rem; margin-bottom: 1rem;">🎉</div>
+        <h2 style="font-size: 1.6rem; font-weight: 800; margin-bottom: 0.5rem;">Application Submitted!</h2>
+        <p style="color: var(--text-muted); margin-bottom: 1.5rem;">
+          Thank you! Your adoption application for <strong id="modal-pet-name">your chosen pet</strong> has been received by our shelter team.
+        </p>
+
+        <div style="background: var(--bg-subtle); padding: 1.25rem; border-radius: var(--radius-md); border: 1px solid var(--border); margin-bottom: 1.5rem;">
+          <span style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700;">Your Application ID</span>
+          <div id="modal-app-id" style="font-size: 1.75rem; font-weight: 800; color: var(--primary); letter-spacing: 0.05em;">APP-XXXX</div>
+          <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 0.25rem;">Please keep this ID for your reference during the review process.</p>
+        </div>
+
+        <div style="display: flex; gap: 1rem; justify-content: center;">
+          <a href="find.html" class="btn btn-secondary">Browse More Pets</a>
+          <a href="index.html" class="btn btn-primary">Return to Home</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>
+            <img src="images/logo.svg" alt="Logo" style="width: 28px; height: 28px;">
+            PetPal Adoption
+          </h3>
+          <p>Connecting wonderful rescued companions with loving adopters across the state.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="find.html">Find Pets</a></li>
+            <li><a href="adoption.html">Apply for Adoption</a></li>
+            <li><a href="admin.html">Admin Dashboard</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Need Assistance?</h4>
+          <ul class="footer-links">
+            <li><a href="find.html">Browse Animals</a></li>
+            <li><a href="index.html">Adoption FAQ</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Helpline</h4>
+          <p style="font-size: 0.9rem; margin-bottom: 0.5rem;">📞 +91 98765 43210</p>
+          <p style="font-size: 0.9rem; margin-bottom: 0.5rem;">✉️ adopt@petpal.org</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>© 2026 PetPal Adoption Management System. All rights reserved.</div>
+        <div>Simple, fast, and organized pet adoption</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

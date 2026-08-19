@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg-bruno" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FEF3C7"/>
+      <stop offset="100%" stop-color="#FDE68A"/>
+    </linearGradient>
+    <linearGradient id="fur-bruno" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" rx="16" fill="url(#bg-bruno)"/>
+  <circle cx="200" cy="160" r="90" fill="url(#fur-bruno)"/>
+  <!-- Ears -->
+  <ellipse cx="130" cy="140" rx="25" ry="45" fill="#B45309" transform="rotate(-20 130 140)"/>
+  <ellipse cx="270" cy="140" rx="25" ry="45" fill="#B45309" transform="rotate(20 270 140)"/>
+  <!-- Snout -->
+  <ellipse cx="200" cy="180" rx="42" ry="32" fill="#FEF3C7"/>
+  <ellipse cx="200" cy="168" rx="14" ry="10" fill="#1F2937"/>
+  <!-- Eyes -->
+  <circle cx="165" cy="135" r="10" fill="#1F2937"/>
+  <circle cx="168" cy="132" r="3.5" fill="#FFFFFF"/>
+  <circle cx="235" cy="135" r="10" fill="#1F2937"/>
+  <circle cx="238" cy="132" r="3.5" fill="#FFFFFF"/>
+  <!-- Tongue & Smile -->
+  <path d="M 190 185 Q 200 195 210 185" stroke="#1F2937" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M 195 188 C 195 208, 205 208, 205 188 Z" fill="#F43F5E"/>
+  <!-- Collar -->
+  <rect x="155" y="235" width="90" height="14" rx="7" fill="#EF4444"/>
+  <circle cx="200" cy="245" r="7" fill="#FBBF24"/>
+</svg>

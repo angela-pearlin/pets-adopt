@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Find Pets – PetPal Adoption System</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/svg+xml" href="images/logo.svg">
+</head>
+<body>
+  <div id="find-page-marker" style="display:none;"></div>
+
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="container navbar-container">
+      <a href="index.html" class="brand">
+        <img src="images/logo.svg" alt="PetPal Logo" class="brand-icon">
+        <div class="brand-text">Pet<span>Pal</span></div>
+      </a>
+
+      <button class="mobile-toggle" aria-label="Toggle navigation">☰</button>
+
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="find.html" class="nav-link active">Find Pets</a></li>
+          <li><a href="adoption.html" class="nav-link">Apply to Adopt</a></li>
+          <li><a href="admin.html" class="nav-link nav-cta">Admin Portal 🔐</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="container">
+
+      <!-- Page Header -->
+      <div style="margin-bottom: 2rem;">
+        <span class="section-tag">🐾 Pet Catalog</span>
+        <h1 style="font-size: 2.2rem; font-weight: 800; margin-bottom: 0.5rem;">Find Your Perfect Companion</h1>
+        <p style="color: var(--text-muted); max-width: 600px;">
+          Filter by species, breed, location, or availability status to find animals waiting for a warm and caring family.
+        </p>
+      </div>
+
+      <!-- Search & Filters Bar -->
+      <div class="filter-bar">
+        <div class="filter-grid">
+          <div class="form-group">
+            <label for="search-input" class="form-label">Search Keyword</label>
+            <input type="text" id="search-input" class="form-control" placeholder="Search by name, breed, location...">
+          </div>
+
+          <div class="form-group">
+            <label for="type-filter" class="form-label">Pet Type</label>
+            <select id="type-filter" class="form-control">
+              <option value="All">All Types</option>
+              <option value="Dog">Dogs 🐶</option>
+              <option value="Cat">Cats 🐱</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="status-filter" class="form-label">Status</label>
+            <select id="status-filter" class="form-control">
+              <option value="All">All Statuses</option>
+              <option value="Available" selected>Available Only</option>
+              <option value="Adopted">Adopted</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="location-filter" class="form-label">Location</label>
+            <select id="location-filter" class="form-control">
+              <option value="All">All Locations</option>
+              <option value="Madurai">Madurai</option>
+              <option value="Chennai">Chennai</option>
+              <option value="Coimbatore">Coimbatore</option>
+              <option value="Bangalore">Bangalore</option>
+              <option value="Trichy">Trichy</option>
+              <option value="Salem">Salem</option>
+            </select>
+          </div>
+
+          <div class="form-group" style="justify-content: flex-end;">
+            <button id="reset-filters" class="btn btn-secondary" style="height: 42px;">Reset</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Results Meta -->
+      <div class="results-meta">
+        <span id="results-count">Loading pets...</span>
+        <span style="font-size: 0.85rem;">💡 Click on any pet to view complete medical & adoption details</span>
+      </div>
+
+      <!-- Dynamic Pet Cards Grid -->
+      <div id="pets-grid" class="grid-3">
+        <!-- Rendered by script.js -->
+        <div style="grid-column: 1 / -1; text-align: center; padding: 4rem;">
+          <span class="spinner"></span>
+          <p style="margin-top: 1rem; color: var(--text-muted);">Finding lovely companions...</p>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>
+            <img src="images/logo.svg" alt="Logo" style="width: 28px; height: 28px;">
+            PetPal Adoption
+          </h3>
+          <p>Connecting wonderful rescued companions with loving adopters across the state.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="find.html">Find Pets</a></li>
+            <li><a href="adoption.html">Apply for Adoption</a></li>
+            <li><a href="admin.html">Admin Dashboard</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Adoption Help</h4>
+          <ul class="footer-links">
+            <li><a href="adoption.html">Adoption Application</a></li>
+            <li><a href="index.html">Adoption Process</a></li>
+            <li><a href="admin.html">Admin Login</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact Us</h4>
+          <p style="font-size: 0.9rem; margin-bottom: 0.5rem;">📞 +91 98765 43210</p>
+          <p style="font-size: 0.9rem; margin-bottom: 0.5rem;">✉️ help@petpal.org</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>© 2026 PetPal Adoption Management System. All rights reserved.</div>
+        <div>Fast, friendly pet adoption platform</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

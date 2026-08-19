@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg-bella" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#DCFCE7"/>
+      <stop offset="100%" stop-color="#BBF7D0"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" rx="16" fill="url(#bg-bella)"/>
+  <circle cx="200" cy="155" r="85" fill="#451A03"/>
+  <!-- Floppy Ears -->
+  <ellipse cx="125" cy="150" rx="28" ry="50" fill="#291102" transform="rotate(-15 125 150)"/>
+  <ellipse cx="275" cy="150" rx="28" ry="50" fill="#291102" transform="rotate(15 275 150)"/>
+  <!-- Snout -->
+  <ellipse cx="200" cy="175" rx="38" ry="28" fill="#3B1502"/>
+  <ellipse cx="200" cy="165" rx="14" ry="10" fill="#0A0502"/>
+  <!-- Warm Brown Eyes -->
+  <circle cx="168" cy="130" r="10" fill="#1C1917"/>
+  <circle cx="171" cy="127" r="3.5" fill="#FFFFFF"/>
+  <circle cx="232" cy="130" r="10" fill="#1C1917"/>
+  <circle cx="235" cy="127" r="3.5" fill="#FFFFFF"/>
+  <!-- Happy Smile -->
+  <path d="M 190 180 Q 200 190 210 180" stroke="#0A0502" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <!-- Cute Pink Bow -->
+  <polygon points="180,230 200,240 180,250" fill="#EC4899"/>
+  <polygon points="220,230 200,240 220,250" fill="#EC4899"/>
+  <circle cx="200" cy="240" r="6" fill="#F472B6"/>
+</svg>

@@ -1,0 +1,22 @@
+{
+  "name": "petpal-adoption-system",
+  "version": "1.0.0",
+  "description": "PetPal - Web-based Pet Adoption Management System",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": [
+    "pet-adoption",
+    "express",
+    "nodejs",
+    "javascript"
+  ],
+  "author": "PetPal Team",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2"
+  }
+}
